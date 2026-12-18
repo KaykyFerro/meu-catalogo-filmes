@@ -16,9 +16,9 @@ https://KaykyFerro.github.io/meu-catalogo-filmes/
 
 ## Publicação
 
-O workflow \`.github/workflows/deploy-pages.yml\` publica a pasta \`site/\` no GitHub Pages sempre que houver push na branch \`main\`.
+O workflow `.github/workflows/deploy-pages.yml` publica a pasta `site/` no GitHub Pages sempre que houver push na branch `main`.
 
-Em **Settings → Pages**, a origem do site deve estar configurada como **GitHub Actions**. O workflow usa \`actions/configure-pages\` para preparar a configuração do Pages e faz o deploy do conteúdo estático.
+Em **Settings → Pages**, a origem do site deve estar configurada como **GitHub Actions**. O workflow usa `actions/configure-pages` para preparar a configuração do Pages e faz o deploy do conteúdo estático.
 
 ## API do TMDB
 
