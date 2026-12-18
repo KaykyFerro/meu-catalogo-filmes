@@ -18,7 +18,7 @@ async function request<T>(path: string, params: Record<string, string> = {}): Pr
     url.searchParams.set(key, value);
   }
 
-  const headers: HeadersInit = { Accept: "application/json" };
+  const headers: Record<string, string> = { Accept: "application/json" };
 
   if (ACCESS_TOKEN) {
     headers.Authorization = `Bearer ${ACCESS_TOKEN}`;
