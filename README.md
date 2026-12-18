@@ -1,40 +1,31 @@
-# CineFlix — Catálogo de Filmes
+# CineFlix
 
-Catálogo de filmes com estética inspirada na Netflix. Exibe capas, sinopses, notas (TMDB + IMDb), trailers oficiais do YouTube e uma seção de filmes de domínio público do Internet Archive.
+Catálogo estático de filmes publicado pelo **GitHub Pages**. O projeto não precisa de servidor Node.js em produção.
 
-## Stack
+## Site
 
-- Next.js 14 (App Router) + TypeScript
-- Tailwind CSS
-- TMDB API (metadados em pt-BR)
-- OMDb API (nota IMDb)
-- Internet Archive (domínio público)
+https://KaykyFerro.github.io/meu-catalogo-filmes/
 
-## Rodando localmente
+## Recursos
 
-```bash
-npm install
-cp .env.local.example .env.local
-# edite .env.local com suas credenciais
-npm run dev
-```
+- Filmes populares, mais bem avaliados, em cartaz e próximos lançamentos.
+- Busca de filmes e detalhes com sinopse, gêneros, elenco e nota TMDB.
+- Trailers oficiais do YouTube.
+- Clássicos consultados no Internet Archive, com reprodução na própria página.
+- Layout responsivo para computador e celular.
 
-Abra http://localhost:3000
+## Publicação
 
-## Variáveis de ambiente
+O workflow \`.github/workflows/deploy-pages.yml\` publica a pasta \`site/\` no GitHub Pages sempre que houver push na branch \`main\`.
 
-| Variável | Descrição | Onde obter |
-|---|---|---|
-| TMDB_ACCESS_TOKEN | Token de leitura da API TMDB (Bearer) | https://www.themoviedb.org/settings/api |
-| TMDB_API_KEY | Chave v3 do TMDB (alternativa ao token Bearer) | https://www.themoviedb.org/settings/api |
-| OMDB_API_KEY | Chave OMDb | https://www.omdbapi.com/apikey.aspx |
+Em **Settings → Pages**, a origem do site deve estar configurada como **GitHub Actions**. O workflow usa \`actions/configure-pages\` para preparar a configuração do Pages e faz o deploy do conteúdo estático.
 
-O TMDB usa `TMDB_ACCESS_TOKEN` quando configurado. Caso contrário, usa `TMDB_API_KEY`. As credenciais são lidas exclusivamente no servidor e não devem receber prefixo `NEXT_PUBLIC_`.
+## API do TMDB
 
-## Configuração na Vercel
+O site chama a API v3 do TMDB diretamente pelo navegador. Por isso, a chave v3 fica visível no JavaScript público do site. Não coloque o Token de Leitura (Bearer) nesse repositório: ele é uma credencial privada e não é usado pela versão GitHub Pages.
 
-Em **Project Settings → Environment Variables**, adicione `TMDB_ACCESS_TOKEN` (ou, como alternativa, `TMDB_API_KEY`). Adicione também `OMDB_API_KEY` para exibir a nota do IMDb. Depois, faça um novo deploy para aplicar as variáveis.
+Este produto utiliza a API do TMDB, mas não é endossado nem certificado pelo TMDB.
 
-## Aviso legal
+## Conteúdo de vídeo
 
-Este projeto NÃO hospeda nem distribui filmes protegidos por direitos autorais. Trailers são embedados do YouTube e filmes completos são apenas de domínio público via Internet Archive.
+O site não hospeda nem distribui filmes protegidos por direitos autorais. Os trailers são incorporados do YouTube e a seção de clássicos aponta para obras disponibilizadas pelo Internet Archive.

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0f">
+  <meta name="description" content="CineFlix: descubra filmes, veja trailers, avaliações e clássicos de domínio público.">
+  <title>CineFlix — Filmes e clássicos</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script defer src="./assets/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="CineFlix início">CINE<span>FLIX</span></a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#/" data-route="/">Início</a>
+      <a href="#/classicos" data-route="/classicos">Domínio público</a>
+    </nav>
+    <form class="search-form" id="search-form" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+      <input id="search-input" type="search" placeholder="Buscar filmes..." autocomplete="off" aria-label="Buscar filmes">
+      <kbd>ENTER</kbd>
+    </form>
+  </header>
+
+  <main id="app-main" tabindex="-1">
+    <div class="loading-screen">
+      <div class="spinner"></div>
+      <p>Preparando a sessão...</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">CINE<span>FLIX</span></div>
+    <p>Catálogo independente para descobrir filmes e clássicos.</p>
+    <p class="tmdb-credit">Este produto utiliza a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p>
+    <p class="copyright">Filmes completos disponíveis apenas em fontes identificadas como domínio público.</p>
+  </footer>
+
+  <div id="modal-root"></div>
+</body>
+</html>
